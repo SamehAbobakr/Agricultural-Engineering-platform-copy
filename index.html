@@ -7,7 +7,7 @@
 
 <title>منصة كلية الهندسة الزراعية</title>
 <meta name="description" content="منصة مجانية لمقررات ومحاضرات وملفات كلية الهندسة الزراعية – جامعة الأزهر.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚜%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23047857'/%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(5 5) scale(.917)'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/g%3E%3C/svg%3E">
 
 
 
@@ -22,6 +22,7 @@
 ========================== -->
 
 <link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/icons.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/navigation.css">
@@ -31,7 +32,11 @@
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/ai.css">
 <link rel="stylesheet" href="css/search.css">
+<link rel="stylesheet" href="css/announcements.css">
+<link rel="stylesheet" href="css/landing.css">
+<noscript><style>.lp .lp-faq-layout .lp-faq, .lp .lp-faq-layout .lp-faq-panel { display: none; }</style></noscript>
 
+<script>if(location.hash!=='#courses')document.documentElement.classList.add('is-landing');</script>
 <!-- Microsoft Clarity -->
 <script src="js/auth.js"></script>
 <script src="js/header.js"></script>
@@ -79,10 +84,10 @@
                     <svg class="nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <div class="nav-dropdown" id="navPanel-platform" role="group" aria-labelledby="navTrigger-platform">
-                    <a href="index.html" class="nav-link active" aria-current="page" data-nav="home"><span class="nav-link-icon" aria-hidden="true">🏠</span><span class="nav-link-label">الرئيسية</span></a>
-                    <a href="student_dashboard/index.html" class="nav-link" data-nav="dashboard"><span class="nav-link-icon" aria-hidden="true">📊</span><span class="nav-link-label">لوحة الطالب</span></a>
-                    <a href="tools/tools.html" class="nav-link" data-nav="tools"><span class="nav-link-icon" aria-hidden="true">🛠️</span><span class="nav-link-label">الأدوات</span></a>
-                    <a href="about/about.html" class="nav-link" data-nav="about"><span class="nav-link-icon" aria-hidden="true">🎓</span><span class="nav-link-label">المسار التعليمي</span></a>
+                    <a href="index.html" class="nav-link active" aria-current="page" data-nav="home"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-home"></i></span><span class="nav-link-label">الرئيسية</span></a>
+                    <a href="student_dashboard/index.html" class="nav-link" data-nav="dashboard"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-dashboard"></i></span><span class="nav-link-label">لوحة الطالب</span></a>
+                    <a href="tools/tools.html" class="nav-link" data-nav="tools"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-wrench"></i></span><span class="nav-link-label">الأدوات</span></a>
+                    <a href="about/about.html" class="nav-link" data-nav="about"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-cap"></i></span><span class="nav-link-label">المسار التعليمي</span></a>
                 </div>
             </div>
             <div class="nav-group">
@@ -92,10 +97,10 @@
                     <svg class="nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <div class="nav-dropdown" id="navPanel-academic" role="group" aria-labelledby="navTrigger-academic">
-                    <a href="faculty/faculty.html" class="nav-link" data-nav="faculty"><span class="nav-link-icon" aria-hidden="true">👨‍🏫</span><span class="nav-link-label">أعضاء هيئة التدريس</span></a>
-                    <a href="community/community.html" class="nav-link" data-nav="community"><span class="nav-link-icon" aria-hidden="true">🤝</span><span class="nav-link-label">مجتمع الطلاب والخريجين</span></a>
-                    <a href="graduation/graduation.html" class="nav-link" data-nav="graduation"><span class="nav-link-icon" aria-hidden="true">🏆</span><span class="nav-link-label">مشاريع التخرج</span></a>
-                    <a href="https://wa.me/201551743249" class="nav-link" data-nav="contact" target="_blank" rel="noopener noreferrer"><span class="nav-link-icon" aria-hidden="true">💬</span><span class="nav-link-label">تواصل معنا</span><svg class="nav-link-ext" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8 4H5.5A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16h9a1.5 1.5 0 001.5-1.5V12M11 4h5v5M16 4l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-sr-only"> (يفتح في نافذة جديدة)</span></a>
+                    <a href="faculty/faculty.html" class="nav-link" data-nav="faculty"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-teacher"></i></span><span class="nav-link-label">أعضاء هيئة التدريس</span></a>
+                    <a href="community/community.html" class="nav-link" data-nav="community"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-users"></i></span><span class="nav-link-label">مجتمع الطلاب والخريجين</span></a>
+                    <a href="graduation/graduation.html" class="nav-link" data-nav="graduation"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-trophy"></i></span><span class="nav-link-label">مشاريع التخرج</span></a>
+                    <a href="https://wa.me/201551743249" class="nav-link" data-nav="contact" target="_blank" rel="noopener noreferrer"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-message"></i></span><span class="nav-link-label">تواصل معنا</span><svg class="nav-link-ext" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8 4H5.5A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16h9a1.5 1.5 0 001.5-1.5V12M11 4h5v5M16 4l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-sr-only"> (يفتح في نافذة جديدة)</span></a>
                 </div>
             </div>
         </nav>
@@ -108,7 +113,7 @@
         <!-- الوضع الليلي -->
         <button type="button" class="theme-toggle" id="themeToggle"
             aria-label="تغيير الوضع" title="الوضع النهاري أو الليلي"
-            onclick="toggleTheme()">🌙</button>
+            onclick="toggleTheme()"></button>
 
         <!-- زر الهمبرجر (الموبايل فقط) -->
         <button type="button" class="hamburger-btn" id="hamburgerBtn"
@@ -159,10 +164,10 @@
             </button>
             <div class="drawer-group-panel open" id="drawerPanel-platform" role="group" aria-labelledby="drawerTrigger-platform">
                 <div class="drawer-group-inner">
-                    <a href="index.html" class="drawer-nav-link active" aria-current="page" data-nav="home"><span class="link-icon" aria-hidden="true">🏠</span><span class="drawer-nav-label">الرئيسية</span></a>
-                    <a href="student_dashboard/index.html" class="drawer-nav-link" data-nav="dashboard"><span class="link-icon" aria-hidden="true">📊</span><span class="drawer-nav-label">لوحة الطالب</span></a>
-                    <a href="tools/tools.html" class="drawer-nav-link" data-nav="tools"><span class="link-icon" aria-hidden="true">🛠️</span><span class="drawer-nav-label">الأدوات</span></a>
-                    <a href="about/about.html" class="drawer-nav-link" data-nav="about"><span class="link-icon" aria-hidden="true">🎓</span><span class="drawer-nav-label">المسار التعليمي</span></a>
+                    <a href="index.html" class="drawer-nav-link active" aria-current="page" data-nav="home"><span class="link-icon" aria-hidden="true"><i class="ic ic-home"></i></span><span class="drawer-nav-label">الرئيسية</span></a>
+                    <a href="student_dashboard/index.html" class="drawer-nav-link" data-nav="dashboard"><span class="link-icon" aria-hidden="true"><i class="ic ic-dashboard"></i></span><span class="drawer-nav-label">لوحة الطالب</span></a>
+                    <a href="tools/tools.html" class="drawer-nav-link" data-nav="tools"><span class="link-icon" aria-hidden="true"><i class="ic ic-wrench"></i></span><span class="drawer-nav-label">الأدوات</span></a>
+                    <a href="about/about.html" class="drawer-nav-link" data-nav="about"><span class="link-icon" aria-hidden="true"><i class="ic ic-cap"></i></span><span class="drawer-nav-label">المسار التعليمي</span></a>
                 </div>
             </div>
         </div>
@@ -174,17 +179,17 @@
             </button>
             <div class="drawer-group-panel" id="drawerPanel-academic" role="group" aria-labelledby="drawerTrigger-academic">
                 <div class="drawer-group-inner">
-                    <a href="faculty/faculty.html" class="drawer-nav-link" data-nav="faculty"><span class="link-icon" aria-hidden="true">👨‍🏫</span><span class="drawer-nav-label">أعضاء هيئة التدريس</span></a>
-                    <a href="community/community.html" class="drawer-nav-link" data-nav="community"><span class="link-icon" aria-hidden="true">🤝</span><span class="drawer-nav-label">مجتمع الطلاب والخريجين</span></a>
-                    <a href="graduation/graduation.html" class="drawer-nav-link" data-nav="graduation"><span class="link-icon" aria-hidden="true">🏆</span><span class="drawer-nav-label">مشاريع التخرج</span></a>
-                    <a href="https://wa.me/201551743249" class="drawer-nav-link" data-nav="contact" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true">💬</span><span class="drawer-nav-label">تواصل معنا</span><svg class="nav-link-ext" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8 4H5.5A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16h9a1.5 1.5 0 001.5-1.5V12M11 4h5v5M16 4l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-sr-only"> (يفتح في نافذة جديدة)</span></a>
+                    <a href="faculty/faculty.html" class="drawer-nav-link" data-nav="faculty"><span class="link-icon" aria-hidden="true"><i class="ic ic-teacher"></i></span><span class="drawer-nav-label">أعضاء هيئة التدريس</span></a>
+                    <a href="community/community.html" class="drawer-nav-link" data-nav="community"><span class="link-icon" aria-hidden="true"><i class="ic ic-users"></i></span><span class="drawer-nav-label">مجتمع الطلاب والخريجين</span></a>
+                    <a href="graduation/graduation.html" class="drawer-nav-link" data-nav="graduation"><span class="link-icon" aria-hidden="true"><i class="ic ic-trophy"></i></span><span class="drawer-nav-label">مشاريع التخرج</span></a>
+                    <a href="https://wa.me/201551743249" class="drawer-nav-link" data-nav="contact" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true"><i class="ic ic-message"></i></span><span class="drawer-nav-label">تواصل معنا</span><svg class="nav-link-ext" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8 4H5.5A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16h9a1.5 1.5 0 001.5-1.5V12M11 4h5v5M16 4l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-sr-only"> (يفتح في نافذة جديدة)</span></a>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="drawer-action-group">
-        <a href="login.html" class="drawer-action-btn primary"><span>🔑</span> تسجيل الدخول</a>
+        <a href="login.html" class="drawer-action-btn primary"><span><i class="ic ic-login" aria-hidden="true"></i></span> تسجيل الدخول</a>
     </div>
 
 </nav>
@@ -194,6 +199,280 @@
 
 
 
+
+<!-- =========================================
+     الصفحة الرئيسية الجديدة (Landing) — واجهة بصرية فقط
+     كتالوج المقررات في الأسفل (.app-layout) كما هو، ويُفتح من #courses
+========================== -->
+<div id="landing" class="lp" aria-label="الصفحة الرئيسية">
+
+    <div class="lp-bg" aria-hidden="true">
+        <span class="lp-aurora a1"></span>
+        <span class="lp-aurora a2"></span>
+    </div>
+
+    <!-- Hero -->
+    <section class="lp-sec lp-hero" data-lp-watch aria-labelledby="lpHeroTitle">
+        <div class="lp-wrap lp-hero-grid">
+
+            <div>
+                <span class="lp-badge" data-reveal><span class="lp-dot" aria-hidden="true"></span>منصة كلية الهندسة الزراعية — جامعة الأزهر</span>
+
+                <h1 id="lpHeroTitle" data-reveal style="--d:.08s">
+                    رحلتك في الهندسة الزراعية<br>
+                    <span class="lp-grad-text">تبدأ من مكان واحد</span>
+                </h1>
+
+                <p class="lp-hero-lead" data-reveal style="--d:.16s">
+                    مقررات ومحاضرات وملفات منظّمة، وغرف ومهام تعليمية تتبع بها تقدّمك وتجمع نقاطك، ومجتمع لطلاب الكلية وخريجيها — كل ذلك مجانًا وفي منصة واحدة.
+                </p>
+
+                <div class="lp-cta" data-reveal style="--d:.24s">
+                    <a class="lp-btn lp-btn-primary" href="#courses">تصفّح المقررات</a>
+                    <a class="lp-btn lp-btn-ghost" href="about/about.html">ابدأ رحلتك التعليمية</a>
+                </div>
+
+                <p class="lp-hero-note" data-reveal style="--d:.32s">تصفّح المحتوى متاح للجميع، وتسجيل الدخول لحفظ تقدّمك ونقاطك.</p>
+            </div>
+
+            <!-- الدائرة التفاعلية: حلقات زخرفية (aria-hidden) + قائمة تنقل حقيقية بروابط صفحات المنصة -->
+            <div class="lp-scene" data-reveal style="--d:.2s">
+                <div class="lp-scene-art" aria-hidden="true">
+                    <svg viewBox="0 0 520 520" fill="none">
+                        <defs>
+                            <linearGradient id="lpRingG" x1="0" y1="0" x2="1" y2="1">
+                                <stop class="lp-stop-a" offset="0"/>
+                                <stop class="lp-stop-b" offset="1"/>
+                            </linearGradient>
+                            <radialGradient id="lpGlowG" cx="50%" cy="50%" r="50%">
+                                <stop class="lp-stop-a" offset="0" stop-opacity=".35"/>
+                                <stop class="lp-stop-a" offset="1" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="260" cy="260" r="250" fill="url(#lpGlowG)"/>
+                        <g class="lp-ring r3">
+                            <circle class="lp-svg-orbit" cx="260" cy="260" r="236" stroke-width="1" stroke-dasharray="2 10"/>
+                            <circle class="lp-dot-b" cx="260" cy="24" r="5"/>
+                            <circle class="lp-dot-a" cx="496" cy="260" r="3.5"/>
+                        </g>
+                        <g class="lp-ring r2">
+                            <circle cx="260" cy="260" r="200" stroke="url(#lpRingG)" stroke-width="1.2" stroke-opacity=".55" stroke-dasharray="6 14"/>
+                            <circle class="lp-dot-a" cx="60" cy="260" r="6"/>
+                            <circle class="lp-dot-b" cx="401.4" cy="118.6" r="4"/>
+                        </g>
+                        <g class="lp-ring r1">
+                            <circle class="lp-svg-ring" cx="260" cy="260" r="124" stroke-width="1.2"/>
+                            <circle class="lp-dot-a" cx="260" cy="136" r="5"/>
+                            <circle class="lp-dot-b" cx="367" cy="322" r="3.5"/>
+                        </g>
+                        <g class="lp-svg-wave" stroke-width="1">
+                            <path d="M30 330 Q150 290 260 330 T490 320"/>
+                            <path d="M20 365 Q150 325 260 365 T500 355"/>
+                            <path d="M40 400 Q150 362 260 400 T480 392"/>
+                        </g>
+                    </svg>
+
+                    <div class="lp-core">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M19 3h10l1.4 5.1 4.1 1.7 4.7-2.5 5 8.7-3.8 3.6v4.8l3.8 3.6-5 8.7-4.7-2.5-4.1 1.7L29 43H19l-1.4-5.1-4.1-1.7-4.7 2.5-5-8.7 3.8-3.6v-4.8l-3.8-3.6 5-8.7 4.7 2.5 4.1-1.7L19 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 29v-9m0 5c-5 0-6-4-6-4 4-1 6 1 6 4Zm0-3c0-4 3-6 6-6 0 4-2 6-6 6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <nav class="lp-orbit" aria-label="التنقل السريع بين صفحات المنصة">
+                    <ul>
+                        <li style="--i:0;--x:50.00%;--y:11.50%;--ang:90.0deg"><a class="lp-node" href="#courses"><i class="ic ic-library" aria-hidden="true"></i><span class="lp-node-label">المقررات</span></a></li>
+                        <li style="--i:1;--x:80.10%;--y:26.00%;--ang:141.4deg"><a class="lp-node" href="about/about.html"><i class="ic ic-cap" aria-hidden="true"></i><span class="lp-node-label">المسار التعليمي</span></a></li>
+                        <li style="--i:2;--x:87.53%;--y:58.57%;--ang:192.9deg"><a class="lp-node" href="student_dashboard/index.html"><i class="ic ic-dashboard" aria-hidden="true"></i><span class="lp-node-label">لوحة الطالب</span></a></li>
+                        <li style="--i:3;--x:66.70%;--y:84.69%;--ang:244.3deg"><a class="lp-node" href="tools/tools.html"><i class="ic ic-wrench" aria-hidden="true"></i><span class="lp-node-label">الأدوات</span></a></li>
+                        <li style="--i:4;--x:33.30%;--y:84.69%;--ang:295.7deg"><a class="lp-node" href="community/community.html"><i class="ic ic-users" aria-hidden="true"></i><span class="lp-node-label">مجتمع الطلاب والخريجين</span></a></li>
+                        <li style="--i:5;--x:12.47%;--y:58.57%;--ang:347.1deg"><a class="lp-node" href="graduation/graduation.html"><i class="ic ic-trophy" aria-hidden="true"></i><span class="lp-node-label">مشاريع التخرج</span></a></li>
+                        <li style="--i:6;--x:19.90%;--y:26.00%;--ang:38.6deg"><a class="lp-node" href="faculty/faculty.html"><i class="ic ic-teacher" aria-hidden="true"></i><span class="lp-node-label">أعضاء هيئة التدريس</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- أرقام -->
+    <section class="lp-sec lp-stats" data-lp-watch aria-label="المنصة في أرقام">
+        <div class="lp-wrap lp-stats-grid">
+            <div class="lp-stat" data-reveal><strong data-count="4">٤</strong><span>فرق دراسية</span></div>
+            <div class="lp-stat" data-reveal style="--d:.08s"><strong data-count="2">٢</strong><span>برنامجان دراسيان</span></div>
+            <div class="lp-stat" data-reveal style="--d:.16s"><strong data-count="4">٤</strong><span>أقسام علمية</span></div>
+            <div class="lp-stat" data-reveal style="--d:.24s"><strong>مجانًا</strong><span>لكل طلاب الكلية</span></div>
+        </div>
+    </section>
+
+    <!-- مميزات المنصة -->
+    <section class="lp-sec" data-lp-watch aria-labelledby="lpAboutTitle">
+        <div class="lp-wrap">
+            <div class="lp-sec-head" data-reveal>
+                <span class="lp-eyebrow">عن المنصة</span>
+                <h2 id="lpAboutTitle">كل ما يحتاجه طالب الهندسة الزراعية، منظّمًا وجاهزًا</h2>
+                <p>صُمّمت المنصة لتجمع المحتوى الدراسي والتجربة التفاعلية والمجتمع الأكاديمي في مكان واحد، بدل الملفات المتفرقة والروابط الضائعة.</p>
+            </div>
+
+            <div class="lp-features">
+                <a class="lp-glow lp-feature" href="#courses" data-reveal data-spot>
+                    <span class="lp-fnum">01</span>
+                    <h3>مقررات وملفات منظّمة</h3>
+                    <p>تصفّح المواد حسب البرنامج والفرقة والقسم والترم، وحمّل المحاضرات والملفات بسهولة.</p>
+                    <span class="lp-more">تصفّح المقررات</span>
+                </a>
+                <a class="lp-glow lp-feature" href="about/about.html" data-reveal data-spot style="--d:.06s">
+                    <span class="lp-fnum">02</span>
+                    <h3>غرف ومهام تعليمية</h3>
+                    <p>أكمل المهام داخل الغرف، واجمع النقاط، وتابع نسبة إنجازك أولًا بأول.</p>
+                    <span class="lp-more">ابدأ الغرف</span>
+                </a>
+                <a class="lp-glow lp-feature" href="student_dashboard/index.html" data-reveal data-spot style="--d:.12s">
+                    <span class="lp-fnum">03</span>
+                    <h3>لوحة الطالب</h3>
+                    <p>مكان واحد لمتابعة تقدّمك ونقاطك ومهامك الأخيرة على كل أجهزتك.</p>
+                    <span class="lp-more">افتح لوحتك</span>
+                </a>
+                <a class="lp-glow lp-feature" href="community/community.html" data-reveal data-spot style="--d:.18s">
+                    <span class="lp-fnum">04</span>
+                    <h3>مجتمع أكاديمي</h3>
+                    <p>تواصل مع زملائك وخريجي الكلية، وتبادل الخبرات والأسئلة.</p>
+                    <span class="lp-more">اكتشف المجتمع</span>
+                </a>
+                <a class="lp-glow lp-feature" href="graduation/graduation.html" data-reveal data-spot style="--d:.24s">
+                    <span class="lp-fnum">05</span>
+                    <h3>مشاريع التخرج</h3>
+                    <p>اطّلع على مشاريع الدفعات السابقة واستلهم منها فكرة مشروعك.</p>
+                    <span class="lp-more">استعرض المشاريع</span>
+                </a>
+                <a class="lp-glow lp-feature" href="faculty/faculty.html" data-reveal data-spot style="--d:.3s">
+                    <span class="lp-fnum">06</span>
+                    <h3>أعضاء هيئة التدريس</h3>
+                    <p>تعرّف على أساتذة الكلية وتخصصاتهم وطرق التواصل معهم.</p>
+                    <span class="lp-more">تعرّف عليهم</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيف تبدأ -->
+    <section class="lp-sec" data-lp-watch aria-labelledby="lpStepsTitle">
+        <div class="lp-wrap">
+            <div class="lp-sec-head" data-reveal>
+                <span class="lp-eyebrow">كيف تبدأ</span>
+                <h2 id="lpStepsTitle">ثلاث خطوات وتبدأ</h2>
+            </div>
+
+            <div class="lp-steps">
+                <div class="lp-glow lp-step" data-reveal data-spot>
+                    <span class="lp-step-n">1</span>
+                    <h3>سجّل دخولك</h3>
+                    <p>أنشئ حسابك لتُحفظ إنجازاتك ونقاطك على جميع أجهزتك.</p>
+                </div>
+                <div class="lp-glow lp-step" data-reveal data-spot style="--d:.1s">
+                    <span class="lp-step-n">2</span>
+                    <h3>اختر وجهتك</h3>
+                    <p>ادخل إلى مقرراتك الدراسية أو ابدأ الغرف والمهام التعليمية.</p>
+                </div>
+                <div class="lp-glow lp-step" data-reveal data-spot style="--d:.2s">
+                    <span class="lp-step-n">3</span>
+                    <h3>تابع تقدّمك</h3>
+                    <p>اجمع النقاط وراقب نسبة إنجازك من لوحة الطالب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="lp-sec" data-lp-watch aria-labelledby="lpFaqTitle">
+        <div class="lp-wrap">
+            <div class="lp-sec-head lp-center" data-reveal>
+                <span class="lp-eyebrow">الأسئلة الشائعة</span>
+                <h2 id="lpFaqTitle">عندك سؤال؟</h2>
+                <p>إجابات سريعة عمّا يسأل عنه الطلاب كثيرًا. لم تجد إجابتك؟ <a class="lp-link" href="https://wa.me/201551743249" target="_blank" rel="noopener noreferrer">تواصل معنا</a>.</p>
+            </div>
+
+            <div class="lp-faq-layout" id="lpFaqLayout" data-state="loading">
+                <!-- القائمة: تُملأ من جدول faqs في Supabase (js/landing.js). الهياكل أدناه تظهر أثناء التحميل فقط -->
+                <div class="lp-faq" id="lpFaq" aria-busy="true">
+                    <div class="lp-faq-sk" aria-hidden="true"></div>
+                    <div class="lp-faq-sk" aria-hidden="true"></div>
+                    <div class="lp-faq-sk" aria-hidden="true"></div>
+                    <div class="lp-faq-sk" aria-hidden="true"></div>
+                </div>
+
+                <aside class="lp-glow lp-faq-panel" id="lpFaqPanel" aria-live="polite" data-reveal>
+                    <span class="lp-faq-panel-num" aria-hidden="true"></span>
+                    <h3 id="lpFaqPanelQ"></h3>
+                    <p id="lpFaqPanelA"></p>
+                    <div class="lp-faq-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                </aside>
+
+                <!-- فشل التحميل أو عدم وجود أسئلة (يختار landing.js النص والأزرار) -->
+                <div class="lp-faq-state" id="lpFaqState">
+                    <span class="lp-faq-state-ico" id="lpFaqStateIco" aria-hidden="true"></span>
+                    <h3 id="lpFaqStateTitle"></h3>
+                    <p id="lpFaqStateText"></p>
+                    <div class="lp-cta">
+                        <button type="button" class="lp-btn lp-btn-primary" id="lpFaqRetry">إعادة المحاولة</button>
+                        <a class="lp-btn lp-btn-ghost" href="https://wa.me/201551743249" target="_blank" rel="noopener noreferrer">تواصل معنا</a>
+                    </div>
+                </div>
+
+                <!-- إعلان حالة التحميل لقارئات الشاشة -->
+                <p class="lp-sr" id="lpFaqLive" role="status" aria-live="polite"></p>
+
+                <noscript><p class="lp-faq-state" style="display:block;grid-column:1/-1">الأسئلة الشائعة تحتاج JavaScript. يمكنك التواصل معنا مباشرة عبر <a class="lp-link" href="https://wa.me/201551743249" target="_blank" rel="noopener noreferrer">واتساب</a>.</p></noscript>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة ختامية -->
+    <section class="lp-sec lp-final" data-lp-watch aria-labelledby="lpFinalTitle">
+        <div class="lp-wrap">
+            <div class="lp-glow lp-final-card" data-reveal>
+                <h2 id="lpFinalTitle">جاهز لتبدأ؟ <span class="lp-grad-text">مقرراتك في انتظارك</span></h2>
+                <p>ادخل إلى المقررات الآن، أو سجّل دخولك لتحفظ تقدّمك وتبدأ جمع النقاط.</p>
+                <div class="lp-cta">
+                    <a class="lp-btn lp-btn-primary" href="#courses">تصفّح المقررات</a>
+                    <a class="lp-btn lp-btn-ghost" href="login.html">تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر الصفحة الرئيسية -->
+    <footer class="lp-footer">
+        <div class="lp-wrap lp-footer-grid">
+            <div class="lp-footer-brand">
+                <strong>منصة الهندسة الزراعية</strong>
+                <p>منصة مجانية تجمع المحتوى الدراسي والتجربة التفاعلية والمجتمع الأكاديمي لطلاب كلية الهندسة الزراعية — جامعة الأزهر.</p>
+            </div>
+            <nav aria-label="روابط المنصة">
+                <h4>المنصة</h4>
+                <a href="#courses">المقررات</a>
+                <a href="student_dashboard/index.html">لوحة الطالب</a>
+                <a href="tools/tools.html">الأدوات</a>
+                <a href="about/about.html">المسار التعليمي</a>
+            </nav>
+            <nav aria-label="المجتمع الأكاديمي">
+                <h4>المجتمع الأكاديمي</h4>
+                <a href="community/community.html">المجتمع</a>
+                <a href="graduation/graduation.html">مشاريع التخرج</a>
+                <a href="faculty/faculty.html">أعضاء هيئة التدريس</a>
+            </nav>
+            <nav aria-label="الحساب والدعم">
+                <h4>الحساب والدعم</h4>
+                <a href="login.html">تسجيل الدخول</a>
+                <a href="https://wa.me/201551743249" target="_blank" rel="noopener noreferrer">تواصل معنا</a>
+            </nav>
+        </div>
+        <p class="lp-footer-copy">© 2026 Sameh Mohamed — منصة كلية الهندسة الزراعية</p>
+    </footer>
+
+</div>
 
 <!-- =========================
      الهيكل الرئيسي
@@ -348,6 +627,8 @@
 <script src="js/app.js"></script>
 
 <!-- زر الدعم والتواصل الموحد (مكوّن مشترك) -->
-<script src="js/support-widget.js"></script> </body>
+<script src="js/support-widget.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/announcements.js" data-auto></script> </body>
 
 </html>

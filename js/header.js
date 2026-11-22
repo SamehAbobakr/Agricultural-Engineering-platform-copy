@@ -367,8 +367,35 @@
         }
     }
 
+    /* =========================================
+       رابط «المقررات» (كتالوج المقررات = index.html#courses)
+       بعد أن أصبحت الرئيسية صفحة استقبال، يُضاف هذا الرابط تلقائيًا في كل الصفحات
+       (كمبيوتر + موبايل) دون تعديل HTML الهيدر المكرر في الصفحات.
+    ========================================= */
+    function initCoursesLink() {
+        var homes = toArray(document.querySelectorAll('a[data-nav="home"]'));
+
+        homes.forEach(function (home) {
+            var parent = home.parentNode;
+            if (!parent || parent.querySelector('a[data-nav="courses"]')) return;
+
+            var isDrawer = home.classList.contains('drawer-nav-link');
+            var link = document.createElement('a');
+
+            link.href = (home.getAttribute('href') || 'index.html').split('#')[0] + '#courses';
+            link.className = isDrawer ? 'drawer-nav-link' : 'nav-link';
+            link.setAttribute('data-nav', 'courses');
+            link.innerHTML =
+                '<span class="' + (isDrawer ? 'link-icon' : 'nav-link-icon') + '" aria-hidden="true"><i class="ic ic-library"></i></span>' +
+                '<span class="' + (isDrawer ? 'drawer-nav-label' : 'nav-link-label') + '">المقررات</span>';
+
+            parent.insertBefore(link, home.nextSibling);
+        });
+    }
+
     /* ينتظر تحميل DOM */
     document.addEventListener('DOMContentLoaded', function () {
+        initCoursesLink();
         initDropdowns();
         initDrawer();
         initActiveSync();

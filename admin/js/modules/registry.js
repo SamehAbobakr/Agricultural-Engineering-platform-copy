@@ -17,6 +17,8 @@ window.AdminRouter.register([
     { id: 'external',      title: 'المصادر الخارجية',      icon: 'link', group: 'المزيد',           script: 'more.js' },
     { id: 'top-years',     title: 'الأوائل',               icon: 'trophy', group: 'المزيد',           script: 'more.js' },
     { id: 'exams',         title: 'جداول الامتحانات',      icon: 'calendar', group: 'المزيد',           script: 'more.js' },
+    { id: 'exam-countdown', title: 'العدّاد التنازلي للامتحانات', icon: 'calendar', group: 'المزيد', script: 'exam-countdown.js' },
+    { id: 'opportunities', title: 'الفرص والتدريب', icon: 'trophy', group: 'المزيد', script: 'opportunities.js' },
 
     { id: 'faculty',       title: 'هيئة التدريس',          icon: 'teacher', group: 'الأشخاص',          script: 'people.js' },
     { id: 'community',     title: 'مجتمع الطلاب والخريجين', icon: 'users', group: 'الأشخاص',          script: 'people.js' },

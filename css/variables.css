@@ -41,6 +41,12 @@
     --warn-ink: #fbbf24;   --warn-soft: rgba(245, 158, 11, 0.16);
     --danger-ink: #f87171; --danger-soft: rgba(239, 68, 68, 0.16);
 
+    /* ألوان التصنيفات (Badges) — غيّر القيم هنا فقط: أخضر / أزرق / أحمر.
+       الخلفية والحدود تُحسب تلقائيًا من نفس اللون. (الداكن هنا، والنهاري أسفل) */
+    --tag-green: #34d399;
+    --tag-blue:  #60a5fa;
+    --tag-red:   #f87171;
+
     /* نصف القطر */
     --radius-sm: 8px;
     --radius-md: 12px;
@@ -116,6 +122,11 @@ body.light-mode {
     --info-ink: #1d4ed8;   --info-soft: rgba(37, 99, 235, 0.09);
     --warn-ink: #b45309;   --warn-soft: rgba(217, 119, 6, 0.11);
     --danger-ink: #b91c1c; --danger-soft: rgba(220, 38, 38, 0.08);
+
+    /* ألوان التصنيفات في الوضع النهاري */
+    --tag-green: #047857;
+    --tag-blue:  #1d4ed8;
+    --tag-red:   #b91c1c;
 
     --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);

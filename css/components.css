@@ -270,14 +270,44 @@
 .card-header-icon {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: fit-content;                  /* يتمدّد حسب المحتوى بدل عرض ثابت */
+    min-width: 48px;
+    max-width: 100%;
+    height: auto;
+    min-height: 48px;
     margin-bottom: var(--space-3);
     border-radius: var(--radius-md);
     background: var(--primary-soft);
     color: var(--primary-ink);
     font-size: 1.45rem;
     line-height: 1;
+}
+
+/* أيقونة البطاقة عندما تكون نصًا (مثل: «القرآن الكريم») → Badge بعرض تلقائي.
+   اللون الافتراضي هو لون الأيقونة الحالي (الأخضر)، ويتغيّر عبر data-color. */
+.card-header-icon.card-header-icon--label {
+    min-width: 0;
+    min-height: 0;
+    padding: 4px 14px;
+    border: 1px solid var(--primary-line);
+    border-radius: 0.9rem;
+    font-size: var(--fs-xs, 0.78rem);
+    font-weight: 700;
+    line-height: 1.7;                    /* يحمي التشكيل من القص */
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+}
+
+.card-header-icon--label[data-color="green"] { --tag-ink: var(--tag-green); }
+.card-header-icon--label[data-color="blue"]  { --tag-ink: var(--tag-blue); }
+.card-header-icon--label[data-color="red"]   { --tag-ink: var(--tag-red); }
+
+.card-header-icon--label[data-color] {
+    color: var(--tag-ink);
+    border-color: color-mix(in srgb, var(--tag-ink) 35%, transparent);
+    background: color-mix(in srgb, var(--tag-ink) 14%, transparent);
 }
 
 .card h3 {

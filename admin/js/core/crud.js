@@ -65,7 +65,7 @@
         var id = 'f_' + f.key;
         var req = f.required ? html` <b class="adm-req" title="مطلوب">*</b>` : '';
         var hint = f.hint ? html`<span class="adm-field__hint">${f.hint}</span>` : '';
-        var ltr = (f.type === 'url' || f.type === 'email' || f.type === 'tel' || f.type === 'json' || f.dir === 'ltr') ? ' dir="ltr"' : '';
+        var ltr = (f.type === 'url' || f.type === 'email' || f.type === 'tel' || f.type === 'date' || f.type === 'json' || f.dir === 'ltr') ? ' dir="ltr"' : '';
         var control;
         var v = fieldValueForInput(f, value);
 
@@ -85,7 +85,7 @@
         } else if (f.type === 'textarea' || f.type === 'list' || f.type === 'json') {
             control = html`<textarea class="adm-textarea${f.type === 'json' ? ' adm-mono' : ''}" id="${id}" name="${f.key}" rows="${f.rows || (f.type === 'textarea' ? 4 : 5)}"${D.raw(ltr)}${f.maxLength ? D.raw(' maxlength="' + Number(f.maxLength) + '"') : ''} placeholder="${f.placeholder || ''}">${v}</textarea>`;
         } else {
-            var type = f.type === 'number' ? 'number' : (f.type === 'url' ? 'url' : (f.type === 'email' ? 'email' : (f.type === 'tel' ? 'tel' : 'text')));
+            var type = f.type === 'number' ? 'number' : (f.type === 'url' ? 'url' : (f.type === 'email' ? 'email' : (f.type === 'tel' ? 'tel' : (f.type === 'date' ? 'date' : 'text'))));
             var attrs = '';
             if (f.type === 'number') {
                 if (f.min !== undefined) attrs += ' min="' + Number(f.min) + '"';

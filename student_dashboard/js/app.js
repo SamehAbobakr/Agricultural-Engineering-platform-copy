@@ -230,6 +230,28 @@ function renderDepartments() {
         localStorage.removeItem(DEPARTMENT_FILTER_KEY);
     }
 }
+/* تصنيفات الهدف: كل تصنيف في Badge مستقلة (يقبل نصًا واحدًا أو قائمة).
+   dir="auto" يضبط الاتجاه حسب أول حرف قوي، فيعمل العربي والإنجليزي والمختلط بشكل صحيح. */
+/* لون كل تصنيف: green | blue | red. أي تصنيف غير مذكور هنا يظهر بالشكل الرمادي الحالي.
+   قيم الألوان نفسها تتغيّر من style.css (--tag-green / --tag-blue / --tag-red). */
+const GOAL_TAG_COLORS = {
+    'مذاكرة':  'green',
+    'مشاريع':  'blue',
+    'امتحانات': 'red'
+};
+
+function goalTagsHtml(category) {
+    const list = (Array.isArray(category) ? category : [category])
+        .map(c => String(c ?? '').trim())
+        .filter(Boolean);
+    if (!list.length) list.push('عام');
+    return list.map(c => {
+        const color = GOAL_TAG_COLORS[c];
+        const attr = color ? ` data-color="${color}"` : '';
+        return `<span class="goal-tag" dir="auto"${attr}>${escapeHtml(c)}</span>`;
+    }).join('');
+}
+
 function renderGoalsList() {
     const box = $('goals-list-container'), empty = $('goals-empty-state');
     const goals = appState.goals;
@@ -237,12 +259,12 @@ function renderGoalsList() {
     empty.classList.toggle('hidden', goals.length > 0);
     box.innerHTML = goals.map(g => `
         <div class="goal-item ${g.completed ? 'completed' : ''}">
-            <div class="flex items-center gap-2.5 flex-grow overflow-hidden pr-1">
+            <div class="goal-main">
                 <button type="button" class="toggle-goal-btn goal-check ${g.completed ? 'is-done' : ''}" data-id="${escapeHtml(g.id)}" role="checkbox" aria-checked="${!!g.completed}" aria-label="تم إنجاز: ${escapeHtml(g.title)}">${g.completed ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</button>
                 <span class="goal-title truncate" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</span>
             </div>
-            <div class="flex items-center gap-2">
-                <span class="goal-tag">${escapeHtml(g.category || 'عام')}</span>
+            <div class="goal-meta">
+                <div class="goal-tags">${goalTagsHtml(g.category)}</div>
                 <button type="button" class="delete-goal-btn goal-delete" data-id="${escapeHtml(g.id)}" title="حذف الهدف" aria-label="حذف الهدف"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
             </div>
         </div>`).join('');

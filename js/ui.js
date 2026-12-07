@@ -31,6 +31,25 @@ function showLoading(callback) {
 // إدراجه داخل HTML (منع XSS)
 // =========================================
 
+/* لون Badge الأيقونة النصية: green | blue | red. غير المذكور يظهر بالأخضر الحالي.
+   قيم الألوان تتغيّر من css/variables.css (--tag-green / --tag-blue / --tag-red). */
+const CARD_LABEL_COLORS = {
+    'القرآن الكريم': 'green',
+    'تفسير وتدبر':   'blue'
+};
+
+/* أيقونة البطاقة: إيموجي → المربع الحالي. نص (حرفان أو أكثر) → Badge بعرض تلقائي. */
+function cardIconHtml(icon, fallback) {
+    const raw = String(icon ?? '').trim() || fallback || '';
+    const letters = (raw.match(/\p{L}/gu) || []).length;
+    if (letters < 2) {
+        return `<div class="card-header-icon">${escapeHtml(raw)}</div>`;
+    }
+    const color = CARD_LABEL_COLORS[raw];
+    const attr = color ? ` data-color="${color}"` : '';
+    return `<div class="card-header-icon card-header-icon--label" dir="auto"${attr}>${escapeHtml(raw)}</div>`;
+}
+
 function escapeHtml(text) {
     if (text === null || text === undefined) return '';
 
@@ -286,9 +305,7 @@ async function renderMore() {
                         class="card"
                         onclick="showLoading(() => openMoreItem(${inlineArg(item.id)}))"                    >
 
-                        <div class="card-header-icon">
-                            ${escapeHtml(item.icon || '📌')}
-                        </div>
+                        ${cardIconHtml(item.icon, '📌')}
 
                         <h3>
                             ${escapeHtml(item.title)}
@@ -983,9 +1000,7 @@ function renderMoreContents(parentItem, contents) {
                     onclick="openMoreContent(${inlineArg(item.id)})"
                 >
 
-                    <div class="card-header-icon">
-                        ${escapeHtml(item.icon || parentItem.icon || '📌')}
-                    </div>
+                    ${cardIconHtml(item.icon || parentItem.icon, '📌')}
 
                     <h3>
                         ${escapeHtml(item.title)}
@@ -1316,9 +1331,7 @@ async function renderAdditionalResources() {
                         onclick="renderExternalResourcesByCategory(${inlineArg(category)})"
                     >
 
-                        <div class="card-header-icon">
-                            ${escapeHtml(categoryIcon)}
-                        </div>
+                        ${cardIconHtml(categoryIcon, '📚')}
 
                         <h3>
                             ${escapeHtml(category)}
@@ -1457,9 +1470,7 @@ async function renderExternalResourcesByCategory(category) {
                     onclick="openAdditionalResource(${inlineArg(item.id)})"
                 >
 
-                    <div class="card-header-icon">
-                        ${escapeHtml(item.content_icon || item.icon || '📚')}
-                    </div>
+                    ${cardIconHtml(item.content_icon || item.icon, '📚')}
 
                     <h3>
                         ${escapeHtml(item.title)}
@@ -1750,6 +1761,8 @@ function updateHeaderActiveLink() {
         activeNav = 'community';
     } else if (/\/tools\/tools\.html$/.test(currentPath)) {
         activeNav = 'tools';
+    } else if (/\/opportunities\/opportunities\.html$/.test(currentPath)) {
+        activeNav = 'opportunities';
     }
 
     links.forEach(link => {

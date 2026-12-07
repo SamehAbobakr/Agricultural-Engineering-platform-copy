@@ -535,6 +535,7 @@ textarea.inner-search.dash-field {
 
 .goal-item {
     display: flex;
+    flex-wrap: wrap;                     /* عند ضيق المساحة تنزل التصنيفات تحت العنوان بدل خنقه */
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -561,9 +562,43 @@ textarea.inner-search.dash-field {
 }
 
 .goal-title {
+    min-width: 0;                        /* يسمح للعنوان بالتقلّص بدل دفع التصنيف */
     color: var(--text-main);
     font-size: 0.75rem;
     font-weight: 600;
+}
+
+/* الجانب الأول: مربع الإنجاز + العنوان.
+   يأخذ المساحة المتبقية ويتقلّص (min-width: 0) فلا يضغطه تصنيف طويل.
+   بدون overflow:hidden حتى لا يُقصّ حلقة التركيز (focus ring) لمربع الإنجاز. */
+.goal-main {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex: 1 1 8rem;                      /* أقل مساحة مريحة للعنوان قبل أن يلتف الصف */
+    min-width: 0;
+    padding-inline-start: 0.25rem;
+}
+
+/* الجانب الثاني: التصنيفات + زر الحذف.
+   عرضه تلقائي حسب المحتوى؛ إن لم يتسع بجوار العنوان نزل لسطر جديد. */
+.goal-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline-start: auto;           /* يبقى عند طرف الصف سواء بقي في السطر أو نزل لسطر جديد */
+}
+
+/* حاوية التصنيفات: أكثر من Badge بجوار بعضها، وتلتف للسطر التالي عند الضيق */
+.goal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
 }
 
 .goal-check {
@@ -599,16 +634,40 @@ textarea.inner-search.dash-field {
 }
 
 .goal-tag {
-    padding: 2px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: fit-content;                  /* عرض تلقائي حسب طول النص */
+    max-width: 100%;                     /* لا تتجاوز الحاوية أبدًا */
+    padding: 3px 12px;
     border: 1px solid var(--border-color);
-    border-radius: 6px;
+    border-radius: 0.9rem;               /* كبسولة للسطر الواحد، وزوايا هادئة إن التفّ النص */
     background: var(--bg-color);
     color: var(--text-muted);
-    font-size: 0.65rem;
-    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.7;                    /* يحمي التشكيل (مثل: عمّ) من القص */
+    text-align: center;
+    white-space: normal;                 /* بدل nowrap: يلتف النص بدل أن يدفع الصف أو يُقصّ */
+    overflow-wrap: anywhere;             /* كلمة طويلة جدًا لا تكسر التصميم */
+    unicode-bidi: isolate;               /* اتجاه النص مستقل عن محيطه (RTL/LTR) */
 }
 
+/* ألوان التصنيفات تُعرَّف في ../css/variables.css (--tag-green / --tag-blue / --tag-red) */
+.goal-tag[data-color="green"] { --tag-ink: var(--tag-green); }
+.goal-tag[data-color="blue"]  { --tag-ink: var(--tag-blue); }
+.goal-tag[data-color="red"]   { --tag-ink: var(--tag-red); }
+
+.goal-tag[data-color] {
+    color: var(--tag-ink);
+    border-color: color-mix(in srgb, var(--tag-ink) 35%, transparent);
+    background: color-mix(in srgb, var(--tag-ink) 14%, transparent);
+}
+
+
 .goal-delete {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -761,4 +820,15 @@ main.dash-locked > :not(#dash-gate) {
 
 .dash-gate-actions:empty {
     display: none;
+}
+
+
+/* =========================================
+   عرض المحتوى: متوسّط بحد أقصى مثل صفحة المجتمع
+========================================= */
+
+.dashboard-page .content-area {
+    width: 100%;
+    max-width: 1250px;
+    margin-inline: auto;
 }

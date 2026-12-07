@@ -96,9 +96,7 @@ async function renderSubjects() {
                     onclick="openMaterialView(${subJson})"
                 >
 
-                    <div class="card-header-icon">
-                        ${escapeHtml(sub.icon || '📘')}
-                    </div>
+                    ${cardIconHtml(sub.icon, '📘')}
 
                     <h3>${escapeHtml(sub.name)}</h3>
 

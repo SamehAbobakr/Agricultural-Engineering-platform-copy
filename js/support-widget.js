@@ -51,6 +51,13 @@
                     '</span>' +
                 '</a>' +
             '</div>' +
+            '<div class="sw-bubble" id="swBubble" role="status" aria-live="polite" aria-hidden="true">' +
+                '<button type="button" class="sw-bubble-close" id="swBubbleClose" aria-label="إخفاء الرسالة" tabindex="-1">×</button>' +
+                '<button type="button" class="sw-bubble-body" id="swBubbleBody" tabindex="-1">' +
+                    '<strong class="sw-bubble-title">السلام عليكم يا هندسة 👋</strong>' +
+                    '<span class="sw-bubble-text">عندك مشكلة أو ملاحظة؟ أنا هنا، اضغط عليّ.</span>' +
+                '</button>' +
+            '</div>' +
             '<button type="button" class="sw-toggle" id="swToggle" aria-label="الدعم والتواصل"' +
                 ' aria-haspopup="true" aria-expanded="false" aria-controls="swMenu">' +
                 '<img class="sw-toggle-img" src="' + MASCOT_URL + '" alt="" width="60" height="60" decoding="async">' +
@@ -128,6 +135,7 @@ var MODAL_HTML =
 
         function openModal() {
             closeMenu();
+            if (typeof hideBubble === 'function') hideBubble();
             modal.classList.add('is-open');
             modal.setAttribute('aria-hidden', 'false');
             document.documentElement.style.overflow = 'hidden';
@@ -170,8 +178,56 @@ var MODAL_HTML =
             updateLift();
         }
 
+        /* رسالة الترحيب: تظهر مرة واحدة في الجلسة لجذب الانتباه ثم تختفي وحدها */
+        var bubble = document.getElementById('swBubble');
+        var bubbleBody = document.getElementById('swBubbleBody');
+        var bubbleClose = document.getElementById('swBubbleClose');
+        var BUBBLE_KEY = 'swBubbleSeen';
+        var bubbleShowTimer = null;
+        var bubbleHideTimer = null;
+
+        function hideBubble() {
+            clearTimeout(bubbleShowTimer);
+            clearTimeout(bubbleHideTimer);
+            bubble.classList.remove('is-visible');
+            bubble.setAttribute('aria-hidden', 'true');
+            bubbleBody.tabIndex = -1;
+            bubbleClose.tabIndex = -1;
+            launcher.classList.remove('sw-attention');
+        }
+
+        function showBubble() {
+            if (isMenuOpen() || isModalOpen()) return;
+            bubble.classList.add('is-visible');
+            bubble.setAttribute('aria-hidden', 'false');
+            bubbleBody.tabIndex = 0;
+            bubbleClose.tabIndex = 0;
+            launcher.classList.add('sw-attention');
+            bubbleHideTimer = setTimeout(hideBubble, 9000);
+        }
+
+        (function scheduleBubble() {
+            var seen = false;
+            try { seen = sessionStorage.getItem(BUBBLE_KEY) === '1'; } catch (e) { seen = false; }
+            if (seen) return;
+            try { sessionStorage.setItem(BUBBLE_KEY, '1'); } catch (e) { /* التخزين غير متاح: تظهر مرة لكل تحميل */ }
+            bubbleShowTimer = setTimeout(showBubble, 2500);
+        })();
+
+        bubbleClose.addEventListener('click', function (event) {
+            event.stopPropagation();
+            hideBubble();
+        });
+
+        bubbleBody.addEventListener('click', function (event) {
+            event.stopPropagation();
+            hideBubble();
+            openMenu();
+        });
+
         /* الزر: فتح/إغلاق القائمة */
         toggle.addEventListener('click', function () {
+            hideBubble();
             if (isMenuOpen()) closeMenu(); else openMenu();
         });
 

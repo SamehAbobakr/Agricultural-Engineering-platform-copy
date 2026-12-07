@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الفرص والتدريب | الهندسة الزراعية</title>
+    <meta name="description" content="فرص التدريب والمنح والمسابقات والوظائف لطلاب وخريجي كلية الهندسة الزراعية، مع آخر موعد للتقديم.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23047857'/%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(5 5) scale(.917)'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/g%3E%3C/svg%3E">
+
+    <!-- خط المنصة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/icons.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .opp-page { flex: 1 0 auto; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16px 40px; }
+        .opp-back { display: inline-block; margin-bottom: 14px; color: var(--primary-ink); font-weight: 700; text-decoration: none; }
+        .opp-intro { text-align: center; margin-bottom: 22px; }
+        .opp-intro p { color: var(--text-muted); line-height: 1.8; margin: 6px 0 0; }
+
+        .opp-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+        .opp-search { flex: 1; min-width: 200px; min-height: 44px; padding: 10px 14px; font-family: inherit; font-size: 0.92rem; color: var(--text-main); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+        .opp-search:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+        .opp-views { display: flex; gap: 6px; }
+        .opp-chip, .opp-view { min-height: 40px; padding: 8px 15px; font-family: inherit; font-size: 0.86rem; font-weight: 700; color: var(--text-muted); cursor: pointer; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-full); transition: background var(--dur) ease, color var(--dur) ease, border-color var(--dur) ease; }
+        .opp-view { border-radius: var(--radius-md); }
+        .opp-chip:hover, .opp-view:hover { color: var(--text-main); border-color: var(--primary-line); }
+        .opp-chip:focus-visible, .opp-view:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+        .opp-chip.is-active, .opp-view.is-active { color: var(--on-primary); background: var(--primary-strong); border-color: var(--primary-strong); }
+        .opp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .opp-expired-toggle { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--text-muted); font-size: 0.84rem; cursor: pointer; }
+
+        .opp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+        .opp-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; min-width: 0; color: var(--text-main); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); }
+        .opp-card.is-expired { opacity: 0.6; }
+        .opp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .opp-kind { padding: 3px 11px; font-size: 0.76rem; font-weight: 700; color: var(--primary-ink); background: var(--primary-soft); border-radius: var(--radius-full); }
+        .opp-left { padding: 3px 11px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; border-radius: var(--radius-full); }
+        .opp-left.ok { color: var(--primary-ink); background: var(--primary-soft); }
+        .opp-left.mid { color: var(--warn-ink); background: var(--warn-soft); }
+        .opp-left.soon { color: #fff; background: #dc2626; }
+        .opp-left.off { color: var(--text-muted); background: var(--surface-2); }
+        .opp-card h2 { margin: 0; font-size: 1.02rem; line-height: 1.6; font-weight: 800; }
+        .opp-org { margin: 0; color: var(--text-muted); font-size: 0.84rem; }
+        .opp-desc { margin: 0; color: var(--text-muted); font-size: 0.84rem; line-height: 1.8; }
+        .opp-date { color: var(--text-muted); font-size: 0.78rem; }
+        .opp-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+        .opp-apply { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; font-size: 0.86rem; font-weight: 700; color: var(--on-primary); text-decoration: none; background: var(--primary-strong); border-radius: var(--radius-md); }
+        .opp-apply:hover { filter: brightness(1.08); }
+        .opp-apply:focus-visible, .opp-src:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+        .opp-src { color: var(--info-ink); font-size: 0.78rem; text-underline-offset: 3px; }
+        .opp-closed { color: var(--text-muted); font-size: 0.82rem; }
+
+        .opp-table-wrap { overflow-x: auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
+        .opp-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.86rem; }
+        .opp-table th { padding: 12px 14px; text-align: right; color: var(--text-muted); font-weight: 700; background: var(--surface-2); }
+        .opp-table td { padding: 12px 14px; border-top: 1px solid var(--border-color); vertical-align: middle; }
+        .opp-table tr.is-expired { opacity: 0.6; }
+        .opp-table .t-title { font-weight: 800; color: var(--text-main); }
+        .opp-table .t-org { color: var(--text-muted); font-size: 0.78rem; }
+
+        .opp-state { padding: 40px 16px; text-align: center; color: var(--text-muted); line-height: 1.9; background: var(--card-bg); border: 1px dashed var(--border-color); border-radius: var(--radius-lg); }
+        .opp-state strong { display: block; margin-bottom: 4px; color: var(--text-main); font-size: 1.05rem; }
+
+        @media (max-width: 768px) {
+            .opp-page { padding: 16px 12px 32px; }
+            .opp-views { width: 100%; }
+            .opp-view { flex: 1; }
+            .opp-card { padding: 15px; }
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+<script src="../js/auth.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/clarity.js"></script>
+</head>
+
+
+<body>
+
+<!-- =========================
+     الهيدر الرئيسي
+========================== -->
+<header class="main-header">
+    <div class="header-container">
+
+        <!-- شعار واسم المنصة -->
+        <a href="../index.html" class="logo-area" aria-label="الصفحة الرئيسية">
+            <span class="logo-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M19 3h10l1.4 5.1 4.1 1.7 4.7-2.5 5 8.7-3.8 3.6v4.8l3.8 3.6-5 8.7-4.7-2.5-4.1 1.7L29 43H19l-1.4-5.1-4.1-1.7-4.7 2.5-5-8.7 3.8-3.6v-4.8l-3.8-3.6 5-8.7 4.7 2.5 4.1-1.7L19 3Z"
+                        stroke="currentColor" stroke-width="2.5"
+                        stroke-linejoin="round"/>
+                    <circle cx="24" cy="24" r="9"
+                        stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M24 29v-9m0 5c-5 0-6-4-6-4 4-1 6 1 6 4Zm0-3c0-4 3-6 6-6 0 4-2 6-6 6Z"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="logo-text">
+                <strong>منصة الهندسة الزراعية</strong>
+                <small>جامعة الأزهر</small>
+            </span>
+        </a>
+
+        <!-- التنقل (الكمبيوتر): قائمتان منسدلتان -->
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+            <div class="nav-group has-active">
+                <button type="button" class="nav-group-trigger" id="navTrigger-platform"
+                    aria-expanded="false" aria-controls="navPanel-platform">
+                    <span>المنصة والخدمات</span>
+                    <svg class="nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="nav-dropdown" id="navPanel-platform" role="group" aria-labelledby="navTrigger-platform">
+                    <a href="../index.html" class="nav-link" data-nav="home"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-home"></i></span><span class="nav-link-label">الرئيسية</span></a>
+                    <a href="../student_dashboard/index.html" class="nav-link" data-nav="dashboard"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-dashboard"></i></span><span class="nav-link-label">لوحة الطالب</span></a>
+                    <a href="../tools/tools.html" class="nav-link" data-nav="tools"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-wrench"></i></span><span class="nav-link-label">الأدوات</span></a>
+                    <a href="../opportunities/opportunities.html" class="nav-link active" aria-current="page" data-nav="opportunities"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-target"></i></span><span class="nav-link-label">الفرص والتدريب</span></a>
+                    <a href="../about/about.html" class="nav-link" data-nav="about"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-cap"></i></span><span class="nav-link-label">المسار التعليمي</span></a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <button type="button" class="nav-group-trigger" id="navTrigger-academic"
+                    aria-expanded="false" aria-controls="navPanel-academic">
+                    <span>المجتمع الأكاديمي</span>
+                    <svg class="nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="nav-dropdown" id="navPanel-academic" role="group" aria-labelledby="navTrigger-academic">
+                    <a href="../faculty/faculty.html" class="nav-link" data-nav="faculty"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-teacher"></i></span><span class="nav-link-label">أعضاء هيئة التدريس</span></a>
+                    <a href="../community/community.html" class="nav-link" data-nav="community"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-users"></i></span><span class="nav-link-label">مجتمع الطلاب والخريجين</span></a>
+                    <a href="../graduation/graduation.html" class="nav-link" data-nav="graduation"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-trophy"></i></span><span class="nav-link-label">مشاريع التخرج</span></a>
+                    <a href="https://wa.me/201551743249" class="nav-link" data-nav="contact" target="_blank" rel="noopener noreferrer"><span class="nav-link-icon" aria-hidden="true"><i class="ic ic-message"></i></span><span class="nav-link-label">تواصل معنا</span><svg class="nav-link-ext" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8 4H5.5A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16h9a1.5 1.5 0 001.5-1.5V12M11 4h5v5M16 4l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-sr-only"> (يفتح في نافذة جديدة)</span></a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- دخول/خروج (يديره js/auth.js) -->
+        <div class="nav-desktop-actions">
+            <a href="../login.html" class="nav-action-link login-link" data-nav="login">تسجيل الدخول</a>
+        </div>
+
+        <!-- الوضع الليلي -->
+        <button type="button" class="theme-toggle" id="themeToggle"
+            aria-label="تغيير الوضع" title="الوضع النهاري أو الليلي"
+            onclick="toggleTheme()"></button>
+
+        <!-- زر الهمبرجر (الموبايل فقط) -->
+        <button type="button" class="hamburger-btn" id="hamburgerBtn"
+            aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <span class="hamburger-icon" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
+
+    </div>
+</header>
+
+<!-- ستارة القائمة الجانبية -->
+<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+<!-- درج القائمة الجانبية (الموبايل) -->
+<nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="قائمة التنقل">
+
+    <div class="drawer-header">
+        <a href="../index.html" class="logo-area" aria-label="الصفحة الرئيسية">
+            <span class="logo-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M19 3h10l1.4 5.1 4.1 1.7 4.7-2.5 5 8.7-3.8 3.6v4.8l3.8 3.6-5 8.7-4.7-2.5-4.1 1.7L29 43H19l-1.4-5.1-4.1-1.7-4.7 2.5-5-8.7 3.8-3.6v-4.8l-3.8-3.6 5-8.7 4.7 2.5 4.1-1.7L19 3Z"
+                        stroke="currentColor" stroke-width="2.5"
+                        stroke-linejoin="round"/>
+                    <circle cx="24" cy="24" r="9"
+                        stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M24 29v-9m0 5c-5 0-6-4-6-4 4-1 6 1 6 4Zm0-3c0-4 3-6 6-6 0 4-2 6-6 6Z"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="logo-text">
+                <strong>منصة الهندسة الزراعية</strong>
+                <small>جامعة الأزهر</small>
+            </span>
+        </a>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn"
+            aria-label="إغلاق القائمة">×</button>
+    </div>
+
+    <div class="drawer-nav">
+        <div class="drawer-group has-active">
+            <button type="button" class="drawer-group-trigger" id="drawerTrigger-platform"
+                aria-expanded="true" aria-controls="drawerPanel-platform">
+                <span>المنصة والخدمات</span>
+                <svg class="nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="drawer-group-panel open" id="drawerPanel-platform" role="group" aria-labelledby="drawerTrigger-platform">
+                <div class="drawer-group-inner">
+                    <a href="../index.html" class="drawer-nav-link" data-nav="home"><span class="link-icon" aria-hidden="true"><i class="ic ic-home"></i></span><span class="drawer-nav-label">الرئيسية</span></a>
+                    <a href="../student_dashboard/index.html" class="drawer-nav-link" data-nav="dashboard"><span class="link-icon" aria-hidden="true"><i class="ic ic-dashboard"></i></span><span class="drawer-nav-label">لوحة الطالب</span></a>
+                    <a href="../tools/tools.html" class="drawer-nav-link" data-nav="tools"><span class="link-icon" aria-hidden="true"><i class="ic ic-wrench"></i></span><span class="drawer-nav-label">الأدوات</span></a>
+                    <a href="../opportunities/opportunities.html" class="drawer-nav-link active" aria-current="page" data-nav="opportunities"><span class="link-icon" aria-hidden="true"><i class="ic ic-target"></i></span><span class="drawer-nav-label">الفرص والتدريب</span></a>
+                    <a href="../about/about.html" class="drawer-nav-link" data-nav="about"><span class="link-icon" aria-hidden="true"><i class="ic ic-cap"></i></span><span class="drawer-nav-label">المسار التعليمي</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="drawer-group">
+            <button type="button" class="drawer-group-trigger" id="drawerTrigger-academic"
+                aria-expanded="false" aria-controls="drawerPanel-academic">
+                <span>المجتمع الأكاديمي</span>
+                <svg class="nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="drawer-group-panel" id="drawerPanel-academic" role="group" aria-labelledby="drawerTrigger-academic">
+                <div class="drawer-group-inner">
+                    <a href="../faculty/faculty.html" class="drawer-nav-link" data-nav="faculty"><span class="link-icon" aria-hidden="true"><i class="ic ic-teacher"></i></span><span class="drawer-nav-label">أعضاء هيئة التدريس</span></a>
+                    <a href="../community/community.html" class="drawer-nav-link" data-nav="community"><span class="link-icon" aria-hidden="true"><i class="ic ic-users"></i></span><span class="drawer-nav-label">مجتمع الطلاب والخريجين</span></a>
+                    <a href="../graduation/graduation.html" class="drawer-nav-link" data-nav="graduation"><span class="link-icon" aria-hidden="true"><i class="ic ic-trophy"></i></span><span class="drawer-nav-label">مشاريع التخرج</span></a>
+                    <a href="https://wa.me/201551743249" class="drawer-nav-link" data-nav="contact" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true"><i class="ic ic-message"></i></span><span class="drawer-nav-label">تواصل معنا</span><svg class="nav-link-ext" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8 4H5.5A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16h9a1.5 1.5 0 001.5-1.5V12M11 4h5v5M16 4l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-sr-only"> (يفتح في نافذة جديدة)</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="drawer-action-group">
+        <a href="../login.html" class="drawer-action-btn primary"><span><i class="ic ic-login" aria-hidden="true"></i></span> تسجيل الدخول</a>
+    </div>
+
+</nav>
+
+
+
+    <main class="opp-page">
+        <a href="../index.html" class="opp-back">← العودة إلى الرئيسية</a>
+
+        <section class="opp-intro">
+            <h1 class="section-title">الفرص والتدريب</h1>
+            <p>تدريبات ومنح ومسابقات ووظائف لطلاب وخريجي الكلية، مرتبة بأقرب موعد للتقديم.</p>
+        </section>
+
+        <div class="opp-tools">
+            <input type="search" class="opp-search" id="oppSearch" placeholder="ابحث باسم الفرصة أو الجهة" aria-label="بحث في الفرص" maxlength="80">
+            <div class="opp-views" role="group" aria-label="طريقة العرض">
+                <button type="button" class="opp-view is-active" id="viewCards" aria-pressed="true">كروت</button>
+                <button type="button" class="opp-view" id="viewTable" aria-pressed="false">جدول</button>
+            </div>
+        </div>
+
+        <div class="opp-chips" id="oppChips" role="group" aria-label="نوع الفرصة"></div>
+
+        <label class="opp-expired-toggle">
+            <input type="checkbox" id="oppShowExpired"> إظهار الفرص المنتهية
+        </label>
+
+        <div id="oppOut" aria-live="polite"></div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Sameh Abobakr — منصة كلية الهندسة الزراعية</p>
+    </footer>
+    <!-- عميل Supabase الوحيد للصفحة (يُنشأ في auth.js) لمزامنة زر الدخول/الخروج -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="js/opportunities.js"></script>
+
+<!-- زر الدعم والتواصل الموحد (مكوّن مشترك) -->
+<script src="../js/support-widget.js"></script>
+</body>
+</html>

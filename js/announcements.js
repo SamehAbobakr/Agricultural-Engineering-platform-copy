@@ -99,6 +99,79 @@
         };
     }
 
+    /** عرض نص الإعلان (أي نوع) بتنسيق منظَّم (عرض فقط، ولا يغيّر أي نص ولا ترتيبه):
+     *   - سطر ينتهي بنقطتين ثم الأسطر التي تليه  → عنوان فرعي + قائمة نقاط
+     *   - سطر يحوي قيمة copy_text (أو سطر قصير يسبق سطر القيمة وحدها) → صف رقم التحويل
+     *   - أي سطر آخر → فقرة
+     * إن لم يطابق شيء من ذلك يُعرض النص فقرات بنفس ترتيبه. كل شيء بـ textContent (لا innerHTML). */
+    function renderRichText(box, text, copyValue) {
+        var SEP = /^[\s:：\-–—·|•،,]+|[\s:：\-–—·|•،,]+$/g;
+        var items = String(text).replace(/\r\n?/g, '\n').split('\n').map(function (ln) {
+            var t = ln.trim();
+            return t ? { text: t } : { blank: true };
+        });
+
+        var listState = 0;      // 0 لا قائمة، 1 عنوان بانتظار نقاطه، 2 قائمة جارية
+        var list = null;
+        var gap = false;
+
+        function cashRow(label, value) {
+            var row = el('div', 'ann-cash');
+            if (label) row.appendChild(el('span', 'ann-cash-label', label));
+            var v = el('strong', 'ann-cash-value', value);
+            v.setAttribute('dir', 'ltr');
+            row.appendChild(v);
+            box.appendChild(row);
+            listState = 0; list = null; gap = false;
+        }
+
+        for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+
+            if (it.blank) {
+                gap = true;
+                if (listState === 2) { listState = 0; list = null; }   // انتهت القائمة (العنوان بلا نقاط بعد يبقى بانتظارها)
+                continue;
+            }
+
+            var t = it.text;
+
+            if (copyValue) {
+                var next = items[i + 1];
+                if (next && next.text === copyValue && t.length <= 30 && !/[.؟?!]$/.test(t)) {
+                    cashRow(t.replace(SEP, ''), copyValue);   // «تسمية» ثم الرقم في السطر التالي
+                    i++;
+                    continue;
+                }
+                var at = t.indexOf(copyValue);
+                if (at !== -1) {
+                    var rest = (t.slice(0, at) + ' ' + t.slice(at + copyValue.length)).replace(SEP, '');
+                    if (rest.length <= 40) { cashRow(rest, copyValue); continue; }
+                }
+            }
+
+            if (listState === 0 && /[:：]$/.test(t) && t.length <= 80) {
+                var sub = el('p', 'ann-sub', t);
+                box.appendChild(sub);
+                listState = 1;
+                gap = false;
+                continue;
+            }
+
+            if (listState > 0) {
+                if (!list) { list = el('ul', 'ann-list'); box.appendChild(list); }
+                list.appendChild(el('li', '', t));
+                listState = 2;
+                gap = false;
+                continue;
+            }
+
+            var line = el('p', 'ann-line' + (gap ? ' is-gap' : ''), t);
+            box.appendChild(line);
+            gap = false;
+        }
+    }
+
     /** نسخ نص إلى الحافظة: Clipboard API ثم بديل execCommand للمتصفحات/السياقات غير الآمنة. Promise<boolean> */
     function copyToClipboard(text) {
         function fallback() {
@@ -219,7 +292,9 @@
             body.appendChild(h);
         }
         if (d.description) {
-            var p = el('p', 'ann-text', d.description);
+            // نفس النص وبنفس الترتيب، لكن بعناصر منظَّمة للتصميم الجديد (Holographic) — عرض فقط
+            var p = el('div', 'ann-text ann-text--rich');
+            renderRichText(p, d.description, d.copy ? d.copy.value : '');
             p.id = uid + 'D';
             body.appendChild(p);
         }
